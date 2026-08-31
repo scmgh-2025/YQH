@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Mail, Sparkles, ChevronUp, FastForward } from 'lucide-react';
+import { Mail, Sparkles, ChevronUp } from 'lucide-react';
 import { INVITATION_CONFIG } from '../config';
 
 interface EnvelopeOpeningProps {
@@ -10,34 +10,38 @@ interface EnvelopeOpeningProps {
 export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({ onComplete }) => {
   // Animation phases: 'idle' -> 'opening' -> 'extracting' -> 'completed'
   const [phase, setPhase] = useState<'idle' | 'opening' | 'extracting' | 'completed'>('idle');
+  const [animating, setAnimating] = useState(false);
+  const touchStartYRef = useRef<number>(0);
 
-  useEffect(() => {
-    // Phase 1: start unboxing flap after brief mount
-    const timer1 = setTimeout(() => {
-      setPhase('opening');
-    }, 400);
-
-    // Phase 2: letter slides up out of envelope
-    const timer2 = setTimeout(() => {
+  const startOpening = () => {
+    if (animating || phase !== 'idle') return;
+    setAnimating(true);
+    setPhase('opening');
+    setTimeout(() => {
       setPhase('extracting');
-    }, 1200);
-
-    // Phase 3: complete transition to cover page
-    const timer3 = setTimeout(() => {
+    }, 800);
+    setTimeout(() => {
       setPhase('completed');
       onComplete();
-    }, 2400);
+    }, 1800);
+  };
 
-    return () => {
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-      clearTimeout(timer3);
-    };
-  }, [onComplete]);
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartYRef.current = e.touches[0].clientY;
+  };
 
-  const handleSkip = () => {
-    setPhase('completed');
-    onComplete();
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (phase !== 'idle') return;
+    const diffY = touchStartYRef.current - e.changedTouches[0].clientY;
+    // 向上滑动超过 30px 视为翻页手势
+    if (diffY > 30) {
+      startOpening();
+    }
+  };
+
+  const handleClick = () => {
+    if (phase !== 'idle') return;
+    startOpening();
   };
 
   return (
@@ -47,14 +51,11 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({ onComplete }) 
           id="envelope-unboxing-overlay"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.05, transition: { duration: 0.6, ease: 'easeInOut' } }}
-          onClick={handleSkip}
+          onClick={handleClick}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
           className="fixed inset-0 z-50 flex flex-col items-center justify-center cursor-pointer select-none bg-gradient-to-b from-[#DFF4FF] via-[#E6F8F3] to-[#E3F7EF] px-4 overflow-hidden"
         >
-          {/* Skip Button Tip */}
-          <div className="absolute top-6 right-6 z-50 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/70 backdrop-blur-md border border-white/60 text-[#6B7280] text-xs shadow-sm hover:bg-white transition-all">
-            <FastForward className="w-3.5 h-3.5 text-[#4A90E2]" />
-            <span>轻触跳过</span>
-          </div>
 
           {/* Top Micro Brand / Notice */}
           <motion.div 
@@ -131,7 +132,7 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({ onComplete }) 
               <div 
                 className="w-full h-full bg-gradient-to-t from-[#FFFFFF] via-[#F8FAFC] to-[#F1F5F9] shadow-sm relative border-t border-white"
                 style={{
-                  clipPath: 'polygon(0% 0%, 50% 38%, 100% 0%, 100% 100%, 0% 100%)',
+                  clipPath: 'polygon(0% 0%, 50% 9.5%, 100% 0%, 100% 100%, 0% 100%)',
                 }}
               >
                 {/* Center Embossed Seal Line */}
@@ -152,14 +153,14 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({ onComplete }) 
               initial={{ rotateX: 0 }}
               animate={phase !== 'idle' ? { rotateX: 180, zIndex: 5 } : { rotateX: 0, zIndex: 25 }}
               transition={{ duration: 0.8, ease: [0.45, 0.05, 0.55, 0.95] }}
-              className="absolute top-0 left-0 right-0 h-[190px] origin-top preserve-3d"
+              className="absolute top-0 left-0 right-0 h-[210px] origin-top preserve-3d"
               style={{ transformOrigin: 'top center' }}
             >
               {/* Top Flap Front Triangle */}
               <div
                 className="w-full h-full bg-gradient-to-b from-[#FFFFFF] via-[#F4F7F9] to-[#E9EEF2] shadow-sm border-t border-white backface-hidden"
                 style={{
-                  clipPath: 'polygon(0% 0%, 100% 0%, 50% 85%)',
+                  clipPath: 'polygon(0% 0%, 100% 0%, 50% 95.2%)',
                 }}
               >
                 {/* Flap edge decorative cyan-mint fine line */}
@@ -171,7 +172,7 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({ onComplete }) 
                 className="absolute inset-0 bg-[#E8EEF3] backface-hidden"
                 style={{
                   transform: 'rotateX(180deg)',
-                  clipPath: 'polygon(0% 0%, 100% 0%, 50% 85%)',
+                  clipPath: 'polygon(0% 0%, 100% 0%, 50% 95.2%)',
                 }}
               />
             </motion.div>
@@ -185,10 +186,11 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({ onComplete }) 
             className="mt-8 flex flex-col items-center gap-1 text-[#6B7280]"
           >
             <div className="flex items-center gap-1.5 text-xs text-[#4A90E2] font-medium animate-pulse">
-              <span>正在开启</span>
+              <ChevronUp className="w-3.5 h-3.5 rotate-180" />
+              <span>点击或上滑开启</span>
               <ChevronUp className="w-3.5 h-3.5 rotate-180" />
             </div>
-            <span className="text-[11px] text-[#9CA3AF]">点击任意位置即刻开启</span>
+            <span className="text-[11px] text-[#9CA3AF]">诚挚邀请 · 敬请启封</span>
           </motion.div>
         </motion.div>
       )}

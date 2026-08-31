@@ -1,16 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { 
-  ChevronUp, 
-  ChevronDown, 
-  Mail, 
-  Share2, 
-  FileCode, 
-  RotateCcw,
-  Sparkles
-} from 'lucide-react';
+import { ChevronDown, Share2, FileCode } from 'lucide-react';
 import { BackgroundEffect } from './components/BackgroundEffect';
-import { EnvelopeOpening } from './components/EnvelopeOpening';
 import { CoverPage } from './components/CoverPage';
 import { InvitationPage } from './components/InvitationPage';
 import { IntroPage } from './components/IntroPage';
@@ -27,7 +18,6 @@ const TOTAL_PAGES = 7;
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState(0);
-  const [showEnvelope, setShowEnvelope] = useState(true);
   const [showGestureHint, setShowGestureHint] = useState(true);
   const [showSharePoster, setShowSharePoster] = useState(false);
   const [showExportModal, setShowExportModal] = useState(false);
@@ -73,7 +63,6 @@ export default function App() {
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (showEnvelope) return;
     const touchEndY = e.changedTouches[0].clientY;
     const diffY = touchStartYRef.current - touchEndY;
     const duration = Date.now() - touchStartTimeRef.current;
@@ -90,7 +79,7 @@ export default function App() {
 
   // Mouse Wheel Handler
   const handleWheel = (e: React.WheelEvent) => {
-    if (showEnvelope || isTransitioning) return;
+    if (isTransitioning) return;
     if (Math.abs(e.deltaY) > 35) {
       if (e.deltaY > 0) {
         handleNextPage();
@@ -103,7 +92,6 @@ export default function App() {
   // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (showEnvelope) return;
       if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
         handleNextPage();
       } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
@@ -112,13 +100,13 @@ export default function App() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [currentPage, showEnvelope]);
+  }, [currentPage]);
 
   const pageNames = [
     '大会封面',
     '诚挚邀请',
     '大会介绍',
-    '特邀嘉宾',
+    '特邀专家与嘉宾',
     '会议议程',
     '参会回执',
     '参会指南',
@@ -139,12 +127,7 @@ export default function App() {
       {/* 1. Global Subtle Ambient Background */}
       <BackgroundEffect />
 
-      {/* 2. Opening Envelope Animation Module */}
-      {showEnvelope && (
-        <EnvelopeOpening onComplete={() => setShowEnvelope(false)} />
-      )}
-
-      {/* 3. Top Floating Navigation & Action Bar */}
+      {/* 2. Top Floating Navigation & Action Bar */}
       <header className="fixed top-3 inset-x-0 z-40 max-w-lg mx-auto px-4 flex items-center justify-between pointer-events-none">
         {/* Left: Current Page Label Pill */}
         <div className="pointer-events-auto flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/70 backdrop-blur-md border border-white/80 shadow-xs text-xs font-semibold text-[#1F2933]">
@@ -159,17 +142,6 @@ export default function App() {
         <div className="pointer-events-auto flex items-center gap-1.5">
           {/* Music Toggle */}
           <MusicPlayer />
-
-          {/* Re-open Envelope */}
-          <button
-            id="replay-envelope-btn"
-            onClick={() => setShowEnvelope(true)}
-            aria-label="重新开函"
-            title="重新开函"
-            className="w-8 h-8 rounded-full bg-white/80 backdrop-blur-md border border-[#DFF4FF] shadow-sm flex items-center justify-center text-[#4A90E2] active:scale-90 transition-transform"
-          >
-            <Mail className="w-4 h-4" />
-          </button>
 
           {/* Share Poster Button */}
           <button
@@ -267,7 +239,7 @@ export default function App() {
 
       {/* 6. Initial Downward Gesture Hint (Auto-fades after 3s) */}
       <AnimatePresence>
-        {showGestureHint && !showEnvelope && (
+        {showGestureHint && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

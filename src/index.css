@@ -17,17 +17,22 @@
     color: #1F2933;
     user-select: none;
     -webkit-user-select: none;
+    /* 排版基线：更长行高避免中文拥挤 */
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  /* 移动端放大根字体，让所有基于 rem 的 Tailwind 文本等比变大 */
+  /* 移动端根字体放大 —— 用 vw + clamp 平滑缩放，避免断点跳变 */
+  /* 桌面默认 16px；768→480px 从 20→22px；<480px 最低 22px */
   @media (max-width: 768px) {
     html {
-      font-size: 18px;
+      font-size: clamp(20px, 2.6vw, 22px);
     }
   }
   @media (max-width: 480px) {
     html {
-      font-size: 19px;
+      font-size: 22px;
     }
   }
 

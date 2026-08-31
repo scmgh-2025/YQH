@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { User, Award, ArrowRight, Sparkles } from 'lucide-react';
+import { User, ArrowRight, Sparkles } from 'lucide-react';
 import { INVITATION_CONFIG } from '../config';
 
 interface GuestsPageProps {
@@ -9,99 +9,121 @@ interface GuestsPageProps {
 }
 
 export const GuestsPage: React.FC<GuestsPageProps> = ({ isActive, onNext }) => {
-  const { guests } = INVITATION_CONFIG;
+  const experts = INVITATION_CONFIG.guests.filter((g) => g.roleType === 'expert');
+  const guests = INVITATION_CONFIG.guests.filter((g) => g.roleType === 'guest');
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between py-10 px-5 sm:px-8 max-w-lg mx-auto select-none">
-      
-      {/* 1. Page Title (Left aligned, Dark Grey Large) */}
+    <div className="relative w-full h-full flex flex-col justify-between py-6 px-5 sm:px-8 max-w-lg mx-auto select-none overflow-hidden">
+
+      {/* 1. Page Title */}
       <motion.div
         initial={{ opacity: 0, x: -15 }}
         animate={isActive ? { opacity: 1, x: 0 } : { opacity: 0, x: -15 }}
         transition={{ duration: 0.6, delay: 0.1 }}
-        className="pt-2"
       >
         <div className="flex items-center gap-2 mb-1">
-          <div className="w-2 h-2 rounded-full bg-[#56C596]" />
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#4A90E2]">
+          <div className="w-2.5 h-2.5 rounded-full bg-[#56C596]" />
+          <span className="text-sm font-semibold uppercase tracking-widest text-[#4A90E2]">
             HONORABLE GUESTS
           </span>
         </div>
-        <h2 className="text-2xl sm:text-3xl font-bold text-[#1F2933] tracking-tight">
-          特邀嘉宾
+        <h2 className="text-2xl sm:text-[30px] font-bold text-[#1F2933] tracking-tight">
+          特邀专家与嘉宾
         </h2>
       </motion.div>
 
-      {/* 2. 2-Column Vertical Grid (4 Cards) */}
-      <div className="my-auto py-2 grid grid-cols-2 gap-3 sm:gap-4">
-        {guests.map((guest, idx) => {
-          const isExpert = guest.roleType === 'expert';
-
-          return (
-            <motion.div
-              key={guest.id}
-              initial={{ opacity: 0, y: 20, scale: 0.95 }}
-              animate={isActive ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 20, scale: 0.95 }}
-              transition={{ duration: 0.6, delay: 0.2 + idx * 0.08, ease: 'easeOut' }}
-              className={`rounded-2xl p-4 sm:p-5 flex flex-col items-center text-center shadow-card-soft transition-all ${
-                isExpert
-                  ? 'bg-white border-2 border-[#56C596]/30 relative'
-                  : 'bg-white border border-[#F0F2F5]'
-              }`}
-            >
-              {/* Role Badge */}
-              <div className="mb-3">
-                <span
-                  className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wide ${
-                    isExpert
-                      ? 'bg-gradient-to-r from-[#DFF4FF] to-[#E3F7EF] text-[#4A90E2] border border-[#56C596]/30'
-                      : 'bg-[#F0F2F5] text-[#6B7280]'
-                  }`}
-                >
-                  {isExpert && <Sparkles className="w-2.5 h-2.5 text-[#56C596]" />}
+      {/* 2. Cards List — Combined */}
+      <div className="flex-1 min-h-0 py-3 flex flex-col gap-2.5 overflow-y-auto pr-1">
+        {/* Experts Group */}
+        {experts.map((guest, idx) => (
+          <motion.div
+            key={guest.id}
+            initial={{ opacity: 0, y: 12 }}
+            animate={isActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+            transition={{ duration: 0.5, delay: 0.1 + idx * 0.08, ease: 'easeOut' }}
+            className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-[#56C596]/30 shadow-card-soft"
+          >
+            {/* Rectangular Portrait (一寸照 5:7) */}
+            <div className="shrink-0">
+              <div
+                className="w-[56px] sm:w-[64px] h-[77px] sm:h-[88px] rounded-lg flex items-center justify-center border border-white shadow-sm overflow-hidden"
+                style={{ backgroundColor: guest.avatarBg || '#EBF7FF' }}
+              >
+                <User className="w-7 h-7 sm:w-8 sm:h-8 text-[#9CA3AF]" />
+              </div>
+            </div>
+            {/* Info */}
+            <div className="min-w-0 flex-1 flex flex-col justify-center">
+              <div className="flex items-center gap-1.5 mb-1">
+                <h3 className="text-[15px] sm:text-base font-bold text-[#1F2933] tracking-tight truncate">
+                  {guest.name}
+                </h3>
+                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-semibold tracking-wide bg-gradient-to-r from-[#DFF4FF] to-[#E3F7EF] text-[#4A90E2] border border-[#56C596]/30 shrink-0">
+                  <Sparkles className="w-2 h-2 text-[#56C596]" />
                   {guest.roleLabel}
                 </span>
               </div>
-
-              {/* Circular Avatar Placeholder */}
-              <div className="relative mb-3 group">
-                <div
-                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-full flex flex-col items-center justify-center border-2 border-white shadow-sm overflow-hidden"
-                  style={{ backgroundColor: guest.avatarBg || '#EBF7FF' }}
-                >
-                  <User className="w-7 h-7 sm:w-8 sm:h-8 text-[#9CA3AF]" />
-                </div>
-                {/* Labeled '替换嘉宾照片' */}
-                <div className="absolute -bottom-1 inset-x-0 mx-auto w-max px-1.5 py-0.2 rounded-full bg-white/90 border border-[#F0F2F5] text-[9px] text-[#9CA3AF] shadow-xs scale-90">
-                  替换照片
-                </div>
-              </div>
-
-              {/* Guest Name (Dark Grey Bold) */}
-              <h3 className="text-sm sm:text-[15px] font-bold text-[#1F2933] mt-1 mb-0.5 tracking-tight">
-                {guest.name}
-              </h3>
-
-              {/* Organization & Title */}
-              <p className="text-[11px] font-medium text-[#4A90E2] mb-1.5 line-clamp-1">
+              <p className="text-[12px] font-semibold text-[#4A90E2] truncate mb-0.5">
+                {guest.title}
+              </p>
+              <p className="text-[12px] text-[#1F2933] truncate mb-0.5">
                 {guest.organization}
               </p>
-
-              {/* Guest Bio (Medium Grey Small, reserved 2 lines space) */}
-              <p className="text-[11px] leading-snug text-[#6B7280] line-clamp-2 h-[2.5em] text-center">
+              <p className="text-[11px] leading-relaxed text-[#6B7280] line-clamp-2">
                 {guest.bio}
               </p>
-            </motion.div>
-          );
-        })}
+            </div>
+          </motion.div>
+        ))}
+
+        {/* Guests Group */}
+        {guests.map((guest, idx) => (
+          <motion.div
+            key={guest.id}
+            initial={{ opacity: 0, y: 12 }}
+            animate={isActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+            transition={{ duration: 0.5, delay: 0.25 + idx * 0.08, ease: 'easeOut' }}
+            className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-[#F0F2F5] shadow-card-soft"
+          >
+            {/* Rectangular Portrait (一寸照 5:7) */}
+            <div className="shrink-0">
+              <div
+                className="w-[56px] sm:w-[64px] h-[77px] sm:h-[88px] rounded-lg flex items-center justify-center border border-white shadow-sm overflow-hidden"
+                style={{ backgroundColor: guest.avatarBg || '#F0F2F5' }}
+              >
+                <User className="w-7 h-7 sm:w-8 sm:h-8 text-[#9CA3AF]" />
+              </div>
+            </div>
+            {/* Info */}
+            <div className="min-w-0 flex-1 flex flex-col justify-center">
+              <div className="flex items-center gap-1.5 mb-1">
+                <h3 className="text-[15px] sm:text-base font-bold text-[#1F2933] tracking-tight truncate">
+                  {guest.name}
+                </h3>
+                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-semibold tracking-wide bg-[#F0F2F5] text-[#6B7280] shrink-0">
+                  {guest.roleLabel}
+                </span>
+              </div>
+              <p className="text-[12px] font-semibold text-[#4A90E2] truncate mb-0.5">
+                {guest.title}
+              </p>
+              <p className="text-[12px] text-[#1F2933] truncate mb-0.5">
+                {guest.organization}
+              </p>
+              <p className="text-[11px] leading-relaxed text-[#6B7280] line-clamp-2">
+                {guest.bio}
+              </p>
+            </div>
+          </motion.div>
+        ))}
       </div>
 
       {/* 3. Bottom Next Button */}
       <motion.div
         initial={{ opacity: 0, y: 15 }}
         animate={isActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
-        transition={{ duration: 0.6, delay: 0.55 }}
-        className="pb-4 flex justify-center"
+        transition={{ duration: 0.6, delay: 0.5 }}
+        className="pb-1 flex justify-center"
       >
         <button
           id="guests-next-btn"
