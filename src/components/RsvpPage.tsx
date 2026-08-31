@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   CheckCircle2, 
@@ -496,21 +496,6 @@ export const RsvpPage: React.FC<RsvpPageProps> = ({ isActive, onNext }) => {
       </motion.div>
 
       {/* 3. Bottom Guide Nav */}
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        animate={isActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
-        transition={{ duration: 0.6, delay: 0.4 }}
-        className="pb-4 pt-1 flex justify-center shrink-0"
-      >
-        <button
-          id="rsvp-next-btn"
-          onClick={onNext}
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white/80 backdrop-blur-md border border-[#DFF4FF] shadow-sm text-xs font-medium text-[#4A90E2] hover:bg-white hover:shadow transition-all active:scale-95"
-        >
-          <span>查看参会指南 & 地址</span>
-          <MapPin className="w-3.5 h-3.5 text-[#56C596]" />
-        </button>
-      </motion.div>
 
       {/* Success Modal */}
       <AnimatePresence>

@@ -72,9 +72,8 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({ isActive, onNext
         </div>
 
         {/* Signature */}
-        <div className="mt-6 text-right space-y-0.5">
-          <p className="text-xs font-semibold text-[#1F2933]">{theme.organizer}</p>
-          <p className="text-[11px] text-[#9CA3AF]">{theme.coOrganizer}</p>
+        <div className="mt-6 text-right text-[#9CA3AF] text-xs">
+          {theme.organizer} 敬邀
         </div>
       </motion.div>
 

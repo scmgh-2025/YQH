@@ -13,7 +13,7 @@ export const CoverPage: React.FC<CoverPageProps> = ({ isActive }) => {
   return (
     <div className="relative w-full h-full flex flex-col justify-between py-10 px-6 sm:px-8 max-w-lg mx-auto select-none">
 
-      {/* 1. Top Spacer (previously logo area removed) */}
+      {/* 1. Top Spacer */}
       <div className="pt-2" />
 
       {/* 2. Middle Main Conference Theme */}
@@ -39,16 +39,21 @@ export const CoverPage: React.FC<CoverPageProps> = ({ isActive }) => {
           className="h-[3px] rounded-full bg-gradient-to-r from-[#4A90E2] to-[#56C596] my-4"
         />
 
-        {/* Subtitle / Venue Information (Medium, Centered, Medium Grey) */}
+        {/* Venue (Two lines) + Date */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={isActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
           transition={{ duration: 0.7, delay: 0.35 }}
           className="space-y-1.5 max-w-xs"
         >
-          <div className="flex items-center justify-center gap-1.5 text-sm sm:text-[15px] font-medium text-[#4A90E2]">
-            <MapPin className="w-4 h-4 text-[#56C596] shrink-0" />
-            <span>{theme.venueText} —— {theme.venueDetail}</span>
+          <div className="flex flex-col items-center gap-1">
+            <div className="flex items-center justify-center gap-1.5 text-sm sm:text-[15px] font-medium text-[#4A90E2]">
+              <MapPin className="w-4 h-4 text-[#56C596] shrink-0" />
+              <span>{theme.venueText}</span>
+            </div>
+            <div className="text-xs sm:text-[13px] text-[#4A90E2]/80">
+              {theme.venueDetail}
+            </div>
           </div>
           <div className="flex items-center justify-center gap-1.5 text-xs text-[#6B7280]">
             <Calendar className="w-3.5 h-3.5 text-[#9CA3AF] shrink-0" />
@@ -57,18 +62,18 @@ export const CoverPage: React.FC<CoverPageProps> = ({ isActive }) => {
         </motion.div>
       </div>
 
-      {/* 3. Bottom Organizers (2 Lines Centered, Small Light Grey) */}
+      {/* 3. Bottom Organizers */}
       <motion.div
         initial={{ opacity: 0, y: 15 }}
         animate={isActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
         transition={{ duration: 0.7, delay: 0.4 }}
-        className="text-center pt-2 pb-6 space-y-1 text-[12px] text-[#6B7280] border-t border-white/60"
+        className="text-center pt-2 pb-6 space-y-1.5 border-t border-white/60"
       >
-        <div className="text-[#6B7280]">
-          主办：<span className="text-[#1F2933] font-medium">{theme.organizer}</span>
+        <div className="text-sm sm:text-[15px] text-[#6B7280]">
+          主办：<span className="text-[#1F2933] font-semibold">{theme.organizer}</span>
         </div>
-        <div className="text-[#6B7280]">
-          承办：<span className="text-[#1F2933] font-medium">{theme.coOrganizer}</span>
+        <div className="text-sm sm:text-[15px] text-[#6B7280]">
+          承办：<span className="text-[#1F2933] font-semibold">{theme.coOrganizer}</span>
         </div>
       </motion.div>
 

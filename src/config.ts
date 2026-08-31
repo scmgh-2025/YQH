@@ -8,7 +8,7 @@ export const INVITATION_CONFIG: ConferenceConfig = {
   theme: {
     title: '智赋文旅・数启新局',
     subTitle: '酒店场景 AI 智能体创新实践交流大会',
-    dateText: '2026年9月18日 (周五) 13:30 - 18:00',
+    dateText: '2026 年9月11日（周五）14:30—17:30',
     venueText: '贵阳东景希尔顿酒店',
     venueDetail: 'B2 贵阳宴会厅 1',
     address: '贵州省贵阳市观山湖区金阳北路 277 号，贵阳东景希尔顿酒店 ——B2 贵阳宴会厅 1',

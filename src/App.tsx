@@ -127,46 +127,7 @@ export default function App() {
       {/* 1. Global Subtle Ambient Background */}
       <BackgroundEffect />
 
-      {/* 2. Top Floating Navigation & Action Bar */}
-      <header className="fixed top-3 inset-x-0 z-40 max-w-lg mx-auto px-4 flex items-center justify-between pointer-events-none">
-        {/* Left: Current Page Label Pill */}
-        <div className="pointer-events-auto flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/70 backdrop-blur-md border border-white/80 shadow-xs text-xs font-semibold text-[#1F2933]">
-          <span className="w-2 h-2 rounded-full bg-gradient-to-r from-[#4A90E2] to-[#56C596]" />
-          <span className="text-[#4A90E2]">{pageNames[currentPage]}</span>
-          <span className="text-[10px] text-[#9CA3AF]">
-            {currentPage + 1}/{TOTAL_PAGES}
-          </span>
-        </div>
-
-        {/* Right Action Icons Group */}
-        <div className="pointer-events-auto flex items-center gap-1.5">
-          {/* Music Toggle */}
-          <MusicPlayer />
-
-          {/* Share Poster Button */}
-          <button
-            id="share-poster-header-btn"
-            onClick={() => setShowSharePoster(true)}
-            aria-label="生成邀请海报"
-            title="生成邀请海报"
-            className="w-8 h-8 rounded-full bg-white/80 backdrop-blur-md border border-[#DFF4FF] shadow-sm flex items-center justify-center text-[#56C596] active:scale-90 transition-transform"
-          >
-            <Share2 className="w-4 h-4" />
-          </button>
-
-          {/* Export Standalone HTML Button */}
-          <button
-            id="export-html-header-btn"
-            onClick={() => setShowExportModal(true)}
-            aria-label="导出单文件 HTML"
-            title="导出单文件 HTML"
-            className="px-2.5 h-8 rounded-full bg-gradient-to-r from-[#4A90E2] to-[#56C596] text-white shadow-sm flex items-center gap-1 text-[11px] font-semibold active:scale-95 transition-transform"
-          >
-            <FileCode className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">导出</span>
-          </button>
-        </div>
-      </header>
+      {/* 2. Top Floating Navigation — removed per user request */}
 
       {/* 4. Full-Screen Vertical Pages Container */}
       <section className="relative w-full h-full z-10">

@@ -69,9 +69,6 @@ export const GuestsPage: React.FC<GuestsPageProps> = ({ isActive, onNext }) => {
               <p className="text-[12px] text-[#1F2933] truncate mb-0.5">
                 {guest.organization}
               </p>
-              <p className="text-[11px] leading-relaxed text-[#6B7280] line-clamp-2">
-                {guest.bio}
-              </p>
             </div>
           </motion.div>
         ))}
@@ -109,9 +106,6 @@ export const GuestsPage: React.FC<GuestsPageProps> = ({ isActive, onNext }) => {
               </p>
               <p className="text-[12px] text-[#1F2933] truncate mb-0.5">
                 {guest.organization}
-              </p>
-              <p className="text-[11px] leading-relaxed text-[#6B7280] line-clamp-2">
-                {guest.bio}
               </p>
             </div>
           </motion.div>
