@@ -5,6 +5,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // GitHub Pages 项目页使用相对路径，兼容 Deploy from a branch
+    base: './',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
